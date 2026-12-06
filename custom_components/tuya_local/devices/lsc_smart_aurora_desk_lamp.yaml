@@ -80,6 +80,20 @@ entities:
           - dps_val: "6"
             value: Party
 
+  - entity: select
+    name: Ambient mode
+    category: config
+    dps:
+      - id: 106
+        type: string
+        name: option
+        optional: true
+        mapping:
+          - dps_val: colour
+            value: Static colour
+          - dps_val: mode
+            value: Animated
+
   - entity: number
     name: Ambient speed
     category: config
@@ -88,8 +102,9 @@ entities:
         type: integer
         name: value
         optional: true
+        unit: "%"
         range:
-          min: 0
+          min: 1
           max: 100
 
   # Aurora projector on top of the lamp: on/off and a choice of scenes.
@@ -99,6 +114,13 @@ entities:
       - id: 101
         type: boolean
         name: switch
+      - id: 110
+        type: integer
+        name: brightness
+        optional: true
+        range:
+          min: 10
+          max: 1000
       - id: 104
         type: string
         name: effect
@@ -132,8 +154,17 @@ entities:
         range:
           min: 0
           max: 86400
-      # Function unknown, always 0 so far.
+
+  - entity: sensor
+    translation_key: time_remaining
+    class: duration
+    category: diagnostic
+    dps:
       - id: 109
         type: integer
-        name: unknown_109
+        name: sensor
         optional: true
+        unit: min
+        range:
+          min: 0
+          max: 1440
