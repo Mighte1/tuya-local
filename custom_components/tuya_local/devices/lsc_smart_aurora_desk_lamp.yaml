@@ -80,19 +80,28 @@ entities:
           - dps_val: "6"
             value: Party
 
-  - entity: select
-    name: Ambient mode
-    category: config
+  # DP 106 switches the ambient shade between static colour and animated
+  # mode. The device never reports it, so it is exposed as two buttons.
+  - entity: button
+    name: Ambient static colour
     dps:
       - id: 106
         type: string
-        name: option
+        name: button
         optional: true
         mapping:
           - dps_val: colour
-            value: Static colour
+            value: true
+  - entity: button
+    name: Ambient animated
+    dps:
+      - id: 106
+        type: string
+        name: button
+        optional: true
+        mapping:
           - dps_val: mode
-            value: Animated
+            value: true
 
   - entity: number
     name: Ambient speed
