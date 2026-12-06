@@ -1,0 +1,139 @@
+name: Aurora desk lamp
+products:
+  - id: qjfe3uha8xfvn99b
+    manufacturer: LSC Smart Connect
+    model: Smart Aurora desk lamp
+    model_id: "3225182"
+entities:
+  - entity: switch
+    dps:
+      - id: 20
+        type: boolean
+        name: switch
+
+  # White ring light on the underside of the shade.
+  - entity: light
+    dps:
+      - id: 103
+        type: boolean
+        name: switch
+      - id: 22
+        type: integer
+        name: brightness
+        range:
+          min: 10
+          max: 1000
+      - id: 23
+        type: integer
+        name: color_temp
+        range:
+          min: 0
+          max: 1000
+        mapping:
+          - target_range:
+              min: 2700
+              max: 6500
+
+  # Coloured outer shade. Setting a colour selects static mode,
+  # selecting an effect selects the animated ambient mode.
+  - entity: light
+    name: Ambient
+    dps:
+      - id: 102
+        type: boolean
+        name: switch
+      - id: 24
+        type: hex
+        name: rgbhsv
+        optional: true
+        format:
+          - name: h
+            bytes: 2
+            range:
+              min: 0
+              max: 360
+          - name: s
+            bytes: 2
+            range:
+              min: 0
+              max: 1000
+          - name: v
+            bytes: 2
+            range:
+              min: 0
+              max: 1000
+      - id: 107
+        type: string
+        name: effect
+        optional: true
+        mapping:
+          - dps_val: "1"
+            value: Iceland blue
+          - dps_val: "2"
+            value: Sea of clouds
+          - dps_val: "3"
+            value: Firefly night
+          - dps_val: "4"
+            value: Grassland
+          - dps_val: "5"
+            value: Late autumn
+          - dps_val: "6"
+            value: Party
+
+  - entity: number
+    name: Ambient speed
+    category: config
+    dps:
+      - id: 108
+        type: integer
+        name: value
+        optional: true
+        range:
+          min: 0
+          max: 100
+
+  # Aurora projector on top of the lamp: on/off and a choice of scenes.
+  - entity: light
+    name: Aurora
+    dps:
+      - id: 101
+        type: boolean
+        name: switch
+      - id: 104
+        type: string
+        name: effect
+        optional: true
+        mapping:
+          - dps_val: "1"
+            value: Red
+          - dps_val: "2"
+            value: Green
+          - dps_val: "3"
+            value: Blue
+          - dps_val: "4"
+            value: Red and green
+          - dps_val: "5"
+            value: Red and blue
+          - dps_val: "6"
+            value: Green and blue
+          - dps_val: "7"
+            value: Red, green and blue 1
+          - dps_val: "8"
+            value: Red, green and blue 2
+
+  - entity: time
+    translation_key: timer
+    category: config
+    dps:
+      - id: 26
+        type: integer
+        name: second
+        optional: true
+        range:
+          min: 0
+          max: 86400
+      # Function unknown, always 0 so far.
+      - id: 109
+        type: integer
+        name: unknown_109
+        optional: true
